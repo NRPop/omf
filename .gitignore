@@ -1,0 +1,11 @@
+# Local login state and credentials
+state.json
+state*.json
+.env
+.env.*
+playwright/.auth/
+# Local output
+start.png
+end.png
+__pycache__/
+.venv/
