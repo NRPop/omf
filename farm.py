@@ -25,7 +25,10 @@ def run():
 
             page = context.new_page()
             print(f"กำลังเปิดเกม: {GAME_URL}")
-            page.goto(GAME_URL, wait_until="networkidle", timeout=60000)
+            response = page.goto(GAME_URL, wait_until="domcontentloaded", timeout=60000)
+            if response is None or not response.ok:
+                raise RuntimeError(f"Page load failed: HTTP {response.status if response else 'unknown'}")
+            print(f"HTTP {response.status}: {page.title()}")
 
             # รอให้เกมโหลดเสร็จ 5 วินาที แล้วถ่ายรูปตอนเข้า
             time.sleep(5)
